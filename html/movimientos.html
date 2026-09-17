@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movimientos — JEY Finanzas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">$</span>
+      <span class="brand-name">JEY Finanzas</span>
+    </div>
+    <nav class="topnav">
+      <a class="nav-link" href="inicio.html">Inicio</a>
+      <a class="nav-link active" href="movimientos.html">Movimientos</a>
+    </nav>
+  </header>
+
+  <main class="app">
+
+    <section class="greeting">
+      <h1>Movimientos</h1>
+      <p>Todo tu historial de ingresos y gastos.</p>
+    </section>
+
+    <section class="summary-grid" aria-label="Resumen de movimientos">
+      <article class="summary-card card-income">
+        <div class="summary-top">
+          <span class="summary-label">Total ingresos</span>
+        </div>
+        <p class="summary-amount" id="mov-ingresos">$0</p>
+        <p class="summary-trend"><span id="count-ingresos">0</span> movimientos</p>
+      </article>
+
+      <article class="summary-card card-expense">
+        <div class="summary-top">
+          <span class="summary-label">Total gastos</span>
+        </div>
+        <p class="summary-amount" id="mov-gastos">$0</p>
+        <p class="summary-trend"><span id="count-gastos">0</span> movimientos</p>
+      </article>
+
+      <article class="summary-card card-balance">
+        <div class="summary-top">
+          <span class="summary-label">Balance</span>
+        </div>
+        <p class="summary-amount" id="mov-balance">$0</p>
+        <p class="summary-trend"><span id="count-total">0</span> en total</p>
+      </article>
+    </section>
+
+    <!-- Tarjeta nueva: mini-estadísticas -->
+    <section class="panel stats-panel">
+      <div class="stat-item">
+        <span class="stat-label">Categoría con más gasto</span>
+        <span class="stat-value" id="stat-top-categoria">—</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Gasto promedio por movimiento</span>
+        <span class="stat-value" id="stat-promedio">$0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Movimiento más alto</span>
+        <span class="stat-value" id="stat-mayor">—</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Historial completo</h2>
+        <div class="panel-actions">
+          <div class="filters">
+            <button class="filter-btn active" data-filtro="todos">Todos</button>
+            <button class="filter-btn" data-filtro="ingreso">Ingresos</button>
+            <button class="filter-btn" data-filtro="gasto">Gastos</button>
+          </div>
+          <button class="btn-export" id="btn-exportar">⬇ Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="buscador" placeholder="Buscar por concepto o categoría...">
+        <select id="filtro-categoria">
+          <option value="todas">Todas las categorías</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-orden="concepto" class="ordenable">Concepto <span class="orden-icono"></span></th>
+              <th data-orden="categoria" class="ordenable">Categoría <span class="orden-icono"></span></th>
+              <th data-orden="fecha" class="ordenable">Fecha <span class="orden-icono"></span></th>
+              <th>Tipo</th>
+              <th data-orden="monto" class="ordenable">Monto <span class="orden-icono"></span></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="mov-body"></tbody>
+        </table>
+        <p id="mov-empty" class="table-empty" hidden>No hay movimientos que coincidan.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>JEY Finanzas — tus movimientos se guardan en este dispositivo.</p>
+  </footer>
+
+  <script src="../js/movimientos.js"></script>
+</body>
+</html>

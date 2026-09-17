@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEY Finanzas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">$</span>
+      <span class="brand-name">JEY Finanzas</span>
+    </div>
+    <nav class="topnav">
+    <a class="nav-link" href="inicio.html">Inicio</a>
+<a class="nav-link" href="movimientos.html">Movimientos</a>
+    </nav>
+  </header>
+
+  <main class="app">
+
+    <section class="greeting">
+      <h1 id="greeting-title">Hola,</h1>
+      <p id="greeting-sub">Aquí tienes el resumen de tus finanzas de hoy.</p>
+    </section>
+
+    <section class="summary-grid" aria-label="Resumen financiero">
+      <article class="summary-card card-income">
+        <div class="summary-top">
+          <span class="summary-icon">💰</span>
+          <span class="summary-label">Ingresos</span>
+        </div>
+        <p class="summary-amount" id="total-ingresos">$0</p>
+        <p class="summary-trend">Este mes</p>
+      </article>
+
+      <article class="summary-card card-expense">
+        <div class="summary-top">
+          <span class="summary-icon">💸</span>
+          <span class="summary-label">Gastos</span>
+        </div>
+        <p class="summary-amount" id="total-gastos">$0</p>
+        <p class="summary-trend">Este mes</p>
+      </article>
+
+      <article class="summary-card card-balance">
+        <div class="summary-top">
+          <span class="summary-icon">💵</span>
+          <span class="summary-label">Balance</span>
+        </div>
+        <p class="summary-amount" id="total-balance">$0</p>
+        <p class="summary-trend">Disponible</p>
+      </article>
+    </section>
+
+    <section class="work-grid">
+
+      <article class="panel form-panel">
+        <h2>Agregar movimiento</h2>
+        <form id="movimiento-form">
+          <div class="field">
+            <label for="concepto">Concepto</label>
+            <input type="text" id="concepto" placeholder="Ej: Almuerzo" required>
+          </div>
+
+          <div class="field">
+            <label for="monto">Monto</label>
+            <input type="number" id="monto" placeholder="$ 15.000" min="0" step="1" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tipo">Tipo</label>
+              <select id="tipo">
+                <option value="gasto">Gasto</option>
+                <option value="ingreso">Ingreso</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="categoria">Categoría</label>
+              <select id="categoria">
+                <option value="Alimentación">Alimentación</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Compras">Compras</option>
+                <option value="Vivienda">Vivienda</option>
+                <option value="Trabajo">Trabajo</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-add">+ Agregar</button>
+        </form>
+      </article>
+
+      <article class="panel category-panel">
+        <h2>Gastos por categoría</h2>
+        <ul id="categoria-list" class="category-list">
+          <li class="category-empty">Aún no hay gastos registrados.</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <section class="panel history-panel">
+      <h2>Últimos movimientos</h2>
+      <div class="table-wrap">
+        <table id="historial-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+               <th>Categoría</th>
+              <th>Fecha</th>
+              <th>Monto</th>
+            </tr>
+          </thead>
+          <tbody id="historial-body">
+          </tbody>
+        </table>
+        <p id="historial-empty" class="table-empty" hidden>Todavía no registras movimientos. Agrega el primero arriba.</p>
+      </div>
+    </section>
+
+    <section class="panel usage-panel">
+      <h2>Uso de tus ingresos</h2>
+      <p id="usage-text">Aún no hay ingresos registrados este mes.</p>
+      <div class="usage-bar">
+        <div class="usage-bar-fill" id="usage-fill" style="width: 0%"></div>
+      </div>
+      <p class="usage-available" id="usage-available">Disponible: 0%</p>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>JEY Finanzas — tus movimientos se guardan en este dispositivo.</p>
+  </footer>
+
+  <script src="../js/finanzas.js"></script>
+</body>
+</html>
